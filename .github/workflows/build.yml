@@ -1,0 +1,49 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - name: Fixed signing key (so updates install over the old app)
+        run: |
+          mkdir -p ~/.android
+          echo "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" | base64 -d > ~/.android/debug.keystore
+      - run: flutter create --platforms=android --project-name clinic_reception .
+      - name: Remove default template test
+        run: rm -f test/widget_test.dart
+      - name: Force compileSdk 36 for all plugins (fixes AAR metadata error)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/compilesdk.gradle <<'EOF'
+          allprojects {
+            afterEvaluate { p ->
+              if (p.hasProperty('android') && p.plugins.hasPlugin('com.android.library')) {
+                p.android.compileSdk = 36
+              }
+            }
+          }
+          EOF
+      - run: sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.INTERNET"/><queries><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="sms"/></intent><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="tel"/></intent><intent><action android:name="android.speech.RecognitionService"/></intent><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries><application#' android/app/src/main/AndroidManifest.xml
+      - run: sed -i 's#android:label="[^"]*"#android:label="العيادة الذكية"#' android/app/src/main/AndroidManifest.xml
+      - name: Download handwriting font (keeps the bundled fallback if download fails)
+        run: |
+          if curl -fL --retry 3 -o /tmp/hand.ttf "https://github.com/google/fonts/raw/main/apache/homemadeapple/HomemadeApple-Regular.ttf" && [ "$(stat -c%s /tmp/hand.ttf)" -gt 20000 ]; then cp /tmp/hand.ttf assets/hand.ttf; echo "handwriting font installed"; else echo "using fallback font"; [ -f assets/hand.ttf ] || cp assets/DejaVuSans.ttf assets/hand.ttf; fi
+          [ -f assets/logo.png ] || cp assets/icon.png assets/logo.png
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        continue-on-error: true
+      - name: Build APK (retries on network errors)
+        run: |
+          for i in 1 2 3 4; do
+            flutter build apk --release && break
+            echo "retry $i"; sleep 45
+          done
+          test -f build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: clinic-apk, path: build/app/outputs/flutter-apk/app-release.apk}
